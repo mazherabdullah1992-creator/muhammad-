@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHYSIXIFY — Physics Made Clear</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="brand-title">PHYSIXIFY</h1>
+                <p class="brand-subtitle">Physics Made Clear</p>
+                <p class="brand-description">Complete Cambridge & Federal Board Platform</p>
+            </div>
+        </header>
+
+        <!-- Control Panel -->
+        <section class="control-panel">
+            <div class="controls-wrapper">
+                <div class="control-group">
+                    <label for="board-select">Board</label>
+                    <select id="board-select">
+                        <option value="">Select Board</option>
+                        <optgroup label="Cambridge International">
+                            <option value="cambridge-igcse">Cambridge IGCSE (0625)</option>
+                            <option value="cambridge-olevel">Cambridge O-Level (5054)</option>
+                            <option value="cambridge-as">AS Level (9702)</option>
+                            <option value="cambridge-a2">A2 Level (9702)</option>
+                        </optgroup>
+                        <optgroup label="Edexcel (Pearson)">
+                            <option value="edexcel-gcse">Edexcel GCSE</option>
+                            <option value="edexcel-alevel">Edexcel A-Level (IAL)</option>
+                        </optgroup>
+                        <optgroup label="FBISE Federal Board (Pakistan)">
+                            <option value="fbise-grade9">Grade 9</option>
+                            <option value="fbise-grade10">Grade 10</option>
+                            <option value="fbise-grade11">Grade 11 (HSSC-I)</option>
+                            <option value="fbise-grade12">Grade 12 (HSSC-II)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="subject-select">Subject</label>
+                    <select id="subject-select" disabled>
+                        <option value="">Select Subject</option>
+                        <option value="physics">Physics</option>
+                        <option value="chemistry">Chemistry</option>
+                        <option value="maths">Mathematics</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="topic-select">Topic</label>
+                    <select id="topic-select" disabled>
+                        <option value="">Select Topic</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="difficulty-select">Difficulty</label>
+                    <select id="difficulty-select" disabled>
+                        <option value="">Select Level</option>
+                        <option value="foundation">Foundation</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <section class="action-buttons">
+            <button class="btn btn-worksheet" id="btn-worksheet" title="Generate Exam Paper">
+                <span class="btn-icon">📄</span>
+                <span class="btn-text">Worksheet</span>
+            </button>
+            <button class="btn btn-notes" id="btn-notes" title="Show Revision Notes">
+                <span class="btn-icon">📚</span>
+                <span class="btn-text">Notes</span>
+            </button>
+            <button class="btn btn-diagrams" id="btn-diagrams" title="View Diagrams Gallery">
+                <span class="btn-icon">🎨</span>
+                <span class="btn-text">Diagrams</span>
+            </button>
+            <button class="btn btn-solver" id="btn-solver" title="Equation Solver">
+                <span class="btn-icon">🧮</span>
+                <span class="btn-text">Solver</span>
+            </button>
+        </section>
+
+        <!-- Tabs Navigation -->
+        <section class="tabs-navigation">
+            <div class="tabs-container">
+                <button class="tab-btn active" data-tab="worksheet">📄 Worksheet</button>
+                <button class="tab-btn" data-tab="notes">📚 Notes</button>
+                <button class="tab-btn" data-tab="diagrams">🎨 Diagrams</button>
+                <button class="tab-btn" data-tab="solver">🧮 Solver</button>
+            </div>
+        </section>
+
+        <!-- Content Areas -->
+        <main class="content-area">
+            
+            <!-- Tab 1: Worksheet -->
+            <section class="tab-content active" id="worksheet-tab" data-tab="worksheet">
+                <div class="content-header">
+                    <h2>Worksheet Generator</h2>
+                    <button class="btn-print" onclick="window.print()">🖨️ Print</button>
+                </div>
+                <div class="worksheet-container" id="worksheet-container">
+                    <div class="placeholder">
+                        <p>Select board, subject, topic, and difficulty level to generate a worksheet.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 2: Notes -->
+            <section class="tab-content" id="notes-tab" data-tab="notes">
+                <div class="content-header">
+                    <h2>Revision Notes</h2>
+                    <button class="btn-print" onclick="window.print()">🖨️ Print</button>
+                </div>
+                <div class="notes-container" id="notes-container">
+                    <div class="placeholder">
+                        <p>Select board, subject, and topic to view comprehensive revision notes.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Diagrams -->
+            <section class="tab-content" id="diagrams-tab" data-tab="diagrams">
+                <div class="content-header">
+                    <h2>Diagrams & Graphs Gallery</h2>
+                </div>
+                <div class="diagrams-container" id="diagrams-container">
+                    <div class="placeholder">
+                        <p>Select board, subject, and topic to view diagrams and graphs.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 4: Equation Solver -->
+            <section class="tab-content" id="solver-tab" data-tab="solver">
+                <div class="content-header">
+                    <h2>Equation Solver</h2>
+                </div>
+                <div class="solver-container">
+                    <div class="solver-wrapper">
+                        <div class="solver-selector">
+                            <label for="equation-select">Select Equation:</label>
+                            <select id="equation-select">
+                                <option value="">Choose an equation...</option>
+                            </select>
+                        </div>
+                        <div class="solver-inputs" id="solver-inputs">
+                            <div class="placeholder">
+                                <p>Select an equation to begin.</p>
+                            </div>
+                        </div>
+                        <button class="btn btn-calculate" id="btn-calculate">Calculate</button>
+                        <div class="solver-result" id="solver-result"></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Modal for enlarging diagrams -->
+        <div class="modal" id="diagram-modal">
+            <div class="modal-content">
+                <span class="modal-close">&times;</span>
+                <img id="modal-image" src="" alt="Enlarged diagram">
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/equations.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
